@@ -695,3 +695,51 @@ html,body{overflow-x:clip}
   .cta .long{display:none}.cta .short{display:inline}
   .cta{padding:0 18px}
 }
+
+/* =========================================================
+   Telefoon: rustiger beeld
+   - meer witruimte, minder lijnen, minder losse elementen
+   ========================================================= */
+@media (max-width:600px){
+  :root{--pad-y:56px}
+  /* bovenste blok: alleen de kern, foto met ruimte eromheen */
+  .hero{gap:36px;padding-top:20px;padding-bottom:48px}
+  .hero-text{gap:16px}
+  .hero h1{font-size:36px;line-height:1.08}
+  .hero-sub{font-size:17px}
+  .hero-hook{font-size:19px}
+  .hero-points{display:none}
+  .hero .row{margin-top:8px}
+  .ring-box{width:min(86%,310px)}
+  .sticker{transform:rotate(-10deg) scale(.62)}
+
+  /* hormoonscan */
+  .scan-intro .eyebrow{display:none}
+  .scan-intro h2{font-size:32px}
+
+  /* zo gaat de coaching: zachte lijnen */
+  .step{border-top:1px solid rgba(74,59,50,.14);padding:18px 0}
+  .step:first-child{border-top:0;padding-top:4px}
+  .steps-section .ticker{border-color:rgba(74,59,50,.18)}
+
+  /* wie ben ik: zachte lijnen, iets meer lucht */
+  .wie{gap:40px}
+  .trust>div{border-color:rgba(74,59,50,.12);gap:14px}
+  .trust>div:last-child{border-bottom:0}
+  .trust svg{width:22px;height:22px;opacity:.85}
+
+  /* e-book: geen extra boekje, de kaartjes vertellen het al */
+  .book{display:none}
+  .ebook-text .lead{display:none}
+  .checks{gap:10px}
+  .checks li::before{flex-basis:22px;height:22px;background-size:11px}
+
+  /* kennismaken */
+  .signup{gap:18px}
+  .contact-row{gap:12px}
+
+  /* vragen */
+  .faq{gap:28px}
+  .faq-list{gap:10px}
+  details{border-radius:22px}
+}
