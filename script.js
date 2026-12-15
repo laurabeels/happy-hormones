@@ -14,8 +14,8 @@ var LINKS = {
      bv. 'https://assets.mailerlite.com/jsonp/1234567/forms/123456789/subscribe'
    - plan: je Formspree-adres, bv. 'https://formspree.io/f/abcdwxyz' */
 var FORMS = {
-  scan: '',          // MailerLite-formulier "Hormoonscan"
-  ebook: '',         // MailerLite-formulier "E-book gratis deel"
+  scan: 'https://assets.mailerlite.com/jsonp/2870912/forms/206945808769091372/subscribe',          // MailerLite-formulier "Hormoonscan"
+  ebook: 'https://assets.mailerlite.com/jsonp/2870912/forms/206946293480687105/subscribe',         // MailerLite-formulier "E-book gratis deel"
   plan: 'https://formspree.io/f/mjyrrdkp'           // Formspree: aanmelding kennismaking (komt in je mail)
 };
 
