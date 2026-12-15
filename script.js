@@ -1,19 +1,22 @@
 /* =========================================================
    happy hormones · instellingen
-   Vul hier je links in. Meer hoef je in dit bestand niet te veranderen.
+   Vul hier je links in, tussen de aanhalingstekens.
+   Meer hoef je in dit bestand niet te veranderen.
    ========================================================= */
 var LINKS = {
-  betaal: '',        // betaallink van je e-book (Plug&Pay, Payhip, ...)
-  whatsapp: '',      // je nummer met landcode, zonder + of spaties, bv. '31612345678'
-  calendly: ''       // optioneel: je Calendly-link. Ingevuld? Dan stuurt het aanmeldformulier mensen daarna door naar je agenda.
+  betaal: '',        // betaallink van het complete e-book, bv. 'https://...'
+  whatsapp: '0611066066',      // je mobiele nummer, bv. '0612345678'
+  calendly: ''       // optioneel: je Calendly-link. Ingevuld? Dan gaat iemand na het aanmelden meteen door naar je agenda.
 };
 
-/* Formulieren koppelen (optioneel): plak hier het 'action'-adres van je formulierdienst
-   (bv. MailerLite of Formspree). Leeg = het formulier toont alleen het bedankje. */
+/* Formulieren koppelen. Leeg = het formulier toont alleen het bedankje.
+   - scan en ebook: het 'action'-adres uit je MailerLite-formulier,
+     bv. 'https://assets.mailerlite.com/jsonp/1234567/forms/123456789/subscribe'
+   - plan: je Formspree-adres, bv. 'https://formspree.io/f/abcdwxyz' */
 var FORMS = {
-  scan: '',          // e-mail uit de hormoonscan
-  ebook: '',         // gratis deel e-book
-  plan: ''           // aanmelding kennismaking
+  scan: '',          // MailerLite-formulier "Hormoonscan"
+  ebook: '',         // MailerLite-formulier "E-book gratis deel"
+  plan: ''           // Formspree: aanmelding kennismaking (komt in je mail)
 };
 
 /* ========================================================= */
@@ -23,8 +26,10 @@ var FORMS = {
   document.querySelectorAll('[data-link="betaal"]').forEach(function (a) {
     if (LINKS.betaal) a.href = LINKS.betaal; else a.addEventListener('click', function (e) { e.preventDefault(); alert('De betaallink is nog niet ingesteld.'); });
   });
+  // whatsapp: 0612345678, +31 6 12345678 of 31612345678 worden allemaal 31612345678
+  var wa = (LINKS.whatsapp || '').replace(/[^0-9]/g, '').replace(/^00/, '').replace(/^0/, '31');
   document.querySelectorAll('[data-link="whatsapp"]').forEach(function (a) {
-    if (LINKS.whatsapp) a.href = 'https://wa.me/' + LINKS.whatsapp; else a.removeAttribute('target');
+    if (wa) a.href = 'https://wa.me/' + wa; else a.removeAttribute('target');
   });
 
   // menu: matglas tijdens scrollen
@@ -36,20 +41,34 @@ var FORMS = {
   // mobiel menu
   var burger = document.getElementById('burger');
   var menu = document.getElementById('mobileMenu');
-  burger.addEventListener('click', function () {
-    var open = menu.hasAttribute('hidden');
+  function setMenu(open) {
     if (open) menu.removeAttribute('hidden'); else menu.setAttribute('hidden', '');
+    document.documentElement.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
-  });
+  }
+  burger.addEventListener('click', function () { setMenu(menu.hasAttribute('hidden')); });
   menu.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { menu.setAttribute('hidden', ''); burger.setAttribute('aria-expanded', 'false'); });
+    a.addEventListener('click', function () { setMenu(false); });
   });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 900) setMenu(false); });
 
   // formulier versturen naar een dienst (als er een adres is ingevuld)
-  function send(url, form) {
+  function send(url, form, onderwerp) {
     if (!url) return Promise.resolve();
-    return fetch(url, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } }).catch(function () {});
+    var data = new FormData(form);
+    // MailerLite verwacht de velden als fields[email], fields[name], ...
+    if (/mailerlite\.com/.test(url)) {
+      var ml = new FormData();
+      data.forEach(function (v, k) { if (v !== '') ml.append('fields[' + k + ']', v); });
+      ml.append('ml-submit', '1');
+      ml.append('anticsrf', 'true');
+      return fetch(url, { method: 'POST', body: ml, mode: 'no-cors' }).catch(function () {});
+    }
+    // Formspree (of een andere dienst): onderwerp van de mail die jij krijgt
+    if (onderwerp) data.append('_subject', onderwerp);
+    return fetch(url, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } }).catch(function () {});
   }
   function validMail(m) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m); }
 
@@ -101,8 +120,8 @@ var FORMS = {
   }
   function uitslagTekst() {
     var t = top();
-    if (t.length === 0) return 'basis op orde';
-    if (t.length === keys.length) return 'overal gelijk';
+    if (t.length === 0) return 'je basis staat al goed';
+    if (t.length === keys.length) return 'alle gebieden even hoog';
     return joinLabels(t);
   }
   function showResult() {
@@ -177,7 +196,7 @@ var FORMS = {
   planForm.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!validMail(document.getElementById('planMail').value.trim())) { document.getElementById('planMail').focus(); return; }
-    send(FORMS.plan, planForm).then(function () {
+    send(FORMS.plan, planForm, 'Nieuwe aanmelding kennismaking via happy-hormones.nl').then(function () {
       if (LINKS.calendly) { window.location.href = LINKS.calendly; return; }
       planForm.hidden = true; document.getElementById('planThanks').hidden = false;
     });
