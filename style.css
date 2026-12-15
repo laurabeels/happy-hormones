@@ -827,3 +827,12 @@ html,body{overflow-x:clip}
   .hero-visual .ring-photo{top:-18%;bottom:0}
   .hero h1{font-size:clamp(30px,8.6vw,36px)}
 }
+/* telefoon: menu zonder balk, met donkere waas bovenin (zoals onderin) */
+@media (max-width:600px){
+  .topbar:not(.scrolled){padding-top:18px}
+  .topbar:not(.scrolled) .logo{font-size:23px;color:var(--wit);text-shadow:0 1px 12px rgba(74,59,50,.4)}
+  .topbar:not(.scrolled) .burger{background:var(--wit);border-color:var(--wit)}
+  .topbar:not(.scrolled) .burger svg{stroke:var(--bruin)}
+  #top.hero{margin-top:-72px}
+  .hero-visual::after{background:linear-gradient(180deg,rgba(74,59,50,.82) 0%,rgba(74,59,50,.45) 14%,rgba(74,59,50,0) 30%,rgba(74,59,50,0) 40%,rgba(74,59,50,.55) 66%,rgba(74,59,50,.86) 100%)}
+}
