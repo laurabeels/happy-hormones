@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
 </head>
 <body>
 
@@ -109,10 +109,10 @@
         <span class="gate-title">Waar mag ik je uitslag naartoe sturen?</span>
         <p>Vul je e-mailadres in en je ziet meteen waar jij het beste aan kunt werken. Je krijgt het ook in je mail, met 3 tips.</p>
         <div class="grid-fields">
-          <div class="field"><label for="scanNaam">Voornaam</label><input id="scanNaam" name="name" type="text" autocomplete="given-name"></div>
+          <div class="field"><label for="scanNaam">Voornaam</label><input id="scanNaam" name="name" type="text" autocomplete="given-name" required></div>
           <div class="field"><label for="scanMail">E-mailadres</label><input id="scanMail" name="email" type="email" autocomplete="email" required></div>
         </div>
-        <p id="scanError" class="error" role="alert" hidden>Vul een geldig e-mailadres in, dan zie je je uitslag.</p>
+        <p id="scanError" class="error" role="alert" hidden>Vul je voornaam en een geldig e-mailadres in, dan zie je je uitslag.</p>
         <button type="submit" class="btn btn-dark btn-lg self-start">Bekijk mijn uitslag</button>
         <span class="small">Geen spam. Afmelden kan altijd met één klik. Lees de <a href="privacy.html">privacyverklaring</a>.</span>
       </form>
@@ -302,6 +302,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=28"></script>
+<script src="script.js?v=29"></script>
 </body>
 </html>

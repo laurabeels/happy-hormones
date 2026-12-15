@@ -161,7 +161,8 @@ var FORMS = {
   elGate.addEventListener('submit', function (e) {
     e.preventDefault();
     var m = document.getElementById('scanMail').value.trim();
-    if (!validMail(m)) { document.getElementById('scanError').hidden = false; return; }
+    var nm = document.getElementById('scanNaam').value.trim();
+    if (!nm || !validMail(m)) { document.getElementById('scanError').hidden = false; return; }
     document.getElementById('scanError').hidden = true;
     // stuur ook de uitkomst mee, zodat je mailprogramma de juiste tips kan sturen
     var extra = elGate.querySelector('input[name="uitslag"]') || document.createElement('input');
