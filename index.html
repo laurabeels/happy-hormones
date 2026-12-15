@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 
@@ -30,16 +30,22 @@
       </div>
       <a href="#aanmelden" class="btn btn-dark cta"><span class="long">Plan een gratis gesprek</span><span class="short">Gratis gesprek</span></a>
       <button type="button" class="burger" id="burger" aria-label="Menu openen" aria-expanded="false">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A3B32" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A3B32" stroke-width="2" stroke-linecap="round"><path class="b-open" d="M4 7h16M4 12h16M4 17h16"/><path class="b-close" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </nav>
   </header>
   <nav aria-label="Menu" class="mobile-menu" id="mobileMenu" hidden>
-    <a href="#scan">Hormoonscan</a>
-    <a href="#stappen">Zo werkt het</a>
-    <a href="#wie">Wie ben ik</a>
-    <a href="#ebook">E-book</a>
-    <a href="#vragen">Vragen</a>
+    <div class="mm-links">
+      <a href="#scan"><span>01</span>Hormoonscan</a>
+      <a href="#stappen"><span>02</span>Zo werkt het</a>
+      <a href="#wie"><span>03</span>Wie ben ik</a>
+      <a href="#ebook"><span>04</span>E-book</a>
+      <a href="#vragen"><span>05</span>Vragen</a>
+    </div>
+    <div class="mm-foot">
+      <a href="#aanmelden" class="btn btn-dark btn-lg">Plan een gratis gesprek</a>
+      <a href="https://instagram.com/happyhormonesnl" target="_blank" rel="noopener" class="mm-insta">@happyhormonesnl</a>
+    </div>
   </nav>
 </div>
 
@@ -295,6 +301,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=19"></script>
+<script src="script.js?v=21"></script>
 </body>
 </html>
