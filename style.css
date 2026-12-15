@@ -648,3 +648,50 @@ html,body{overflow-x:clip}
   .hero h1{font-size:clamp(40px,min(5.1vw,9vh),86px)}
 }
 @media (min-width:1600px) and (min-height:740px){ .hero.wrap{max-width:1480px} }
+
+/* =========================================================
+   Menu: altijd één zwevende balk, precies even breed als de inhoud
+   ========================================================= */
+@media (min-width:901px){
+  .topbar,.topbar.scrolled{padding:12px 0 0;background:transparent}
+  .head,.topbar.scrolled .head{
+    width:calc(100% - 2 * var(--pad-x));max-width:1144px;margin:0 auto;
+    padding:6px 8px 6px 26px;border-radius:999px;
+    background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);
+    border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(74,59,50,.10)}
+  .pill,.topbar.scrolled .pill{background:transparent;box-shadow:none;padding:0}
+  .logo,.topbar.scrolled .logo{font-size:23px}
+  .pill a{min-height:42px;padding:0 15px;font-size:14.5px}
+  .cta{min-height:44px;padding:0 22px;font-size:14.5px}
+}
+@media (min-width:1200px) and (min-height:740px){
+  .head,.topbar.scrolled .head{max-width:1264px;padding:7px 8px 7px 30px}
+  .logo,.topbar.scrolled .logo{font-size:26px}
+  .pill a{min-height:46px;padding:0 18px;font-size:15.5px}
+  .cta{min-height:48px;padding:0 26px;font-size:15.5px}
+}
+@media (min-width:1600px) and (min-height:740px){
+  .head,.topbar.scrolled .head{max-width:1384px}
+}
+
+/* hormoonscan: tekst en vragenkaart in een goede verhouding (2 : 3) */
+@media (min-width:901px){
+  .scan{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(40px,5vw,80px);align-items:center}
+  .scan-intro,.scan-card{flex:none;width:auto}
+  .scan .scan-intro h2{font-size:clamp(38px,min(4.1vw,8vh),72px)}
+}
+@media (min-width:1600px) and (min-height:740px){ .wrap{max-width:1480px} .signup{max-width:1300px} }
+/* kennismaken-vlak even breed als de rest; vragen als volwaardig blok */
+@media (min-width:901px){
+  .signup{max-width:1144px}
+  #vragen{min-height:100svh;scroll-margin-top:0;padding-top:calc(var(--menu,78px) + clamp(16px,4vh,48px));display:flex;flex-wrap:wrap;align-content:center}
+}
+@media (min-width:1200px) and (min-height:740px){ .signup{max-width:1264px} }
+@media (min-width:1600px) and (min-height:740px){ .signup{max-width:1384px} }
+@media (min-width:901px){ .pill{flex-wrap:nowrap} .pill a{white-space:nowrap} }
+@media (min-width:901px) and (max-width:1150px){
+  .head,.topbar.scrolled .head{padding-left:20px}
+  .pill a{padding:0 10px;font-size:14px}
+  .cta .long{display:none}.cta .short{display:inline}
+  .cta{padding:0 18px}
+}
