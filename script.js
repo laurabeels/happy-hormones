@@ -16,7 +16,7 @@ var LINKS = {
 var FORMS = {
   scan: '',          // MailerLite-formulier "Hormoonscan"
   ebook: '',         // MailerLite-formulier "E-book gratis deel"
-  plan: ''           // Formspree: aanmelding kennismaking (komt in je mail)
+  plan: 'https://formspree.io/f/mjyrrdkp'           // Formspree: aanmelding kennismaking (komt in je mail)
 };
 
 /* ========================================================= */
