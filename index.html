@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -55,6 +55,11 @@
       <a href="#aanmelden" class="btn btn-dark btn-lg">Plan een gratis gesprek</a>
       <a href="#scan" class="btn btn-white btn-lg">Doe de hormoonscan</a>
     </div>
+    <ul class="hero-points">
+      <li>Gratis kennismaking</li>
+      <li>Online via video</li>
+      <li>Alleen voor vrouwen</li>
+    </ul>
   </div>
   <div class="hero-visual">
     <div class="ring-box">
@@ -243,9 +248,9 @@
     <!-- KOPPELEN: kies je één van beide: dit formulier koppelen (zie README), of de knop laten doorlinken naar Calendly. -->
     <form id="planForm" class="plan-form">
       <div class="grid-fields">
-        <div class="field"><label for="planNaam">Voornaam</label><input id="planNaam" name="name" type="text" autocomplete="given-name" required></div>
-        <div class="field"><label for="planMail">E-mailadres</label><input id="planMail" name="email" type="email" autocomplete="email" required></div>
-        <div class="field"><label for="planTel">Telefoonnummer</label><input id="planTel" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="planNaam">Voornaam</label><input id="planNaam" name="name" type="text" autocomplete="given-name" placeholder="Bijv. Sanne" required></div>
+        <div class="field"><label for="planMail">E-mailadres</label><input id="planMail" name="email" type="email" autocomplete="email" placeholder="jouw@email.nl" required></div>
+        <div class="field"><label for="planTel">Telefoonnummer</label><input id="planTel" name="phone" type="tel" autocomplete="tel" placeholder="06 12345678"></div>
       </div>
       <button type="submit" class="btn btn-white btn-xl">Plan mijn kennismaking</button>
     </form>
@@ -285,11 +290,11 @@
   <div class="foot-links">
     <a href="https://instagram.com/happyhormonesnl" target="_blank" rel="noopener">@happyhormonesnl</a>
     <span>happy-hormones.nl</span>
-    <span>KvK <span data-text="kvk">[NUMMER]</span></span>
+    <span>KvK <span data-text="kvk">93576153</span></span>
     <a href="privacy.html">Privacy</a>
   </div>
 </footer>
 
-<script src="script.js?v=14"></script>
+<script src="script.js?v=16"></script>
 </body>
 </html>

@@ -609,3 +609,42 @@ html,body{overflow-x:clip}
   .scan-intro h2{font-size:clamp(48px,min(4.6vw,8.4vh),80px)}
 }
 .polaroid img{object-position:50% 22%}
+/* typvakken: lichte voorbeeldtekst zodat je ziet waar je typt */
+.plan-form input::placeholder{color:rgba(74,59,50,.45);opacity:1}
+.plan-form input{padding-left:22px;padding-right:22px}
+/* hormoonscan: vragenkaart breder, minder vierkant */
+@media (min-width:901px){
+  .scan{flex-wrap:nowrap}
+  .scan-intro{flex:0 1 380px}
+  .scan-card{flex:1 1 auto}
+}
+@media (min-width:901px){
+  .scan-intro{flex:0 1 420px}
+  .scan .scan-intro h2{font-size:clamp(38px,min(3.9vw,7.6vh),66px)}
+}
+
+/* =========================================================
+   Eerste blok: groter + drie kenmerken (variant 3)
+   ========================================================= */
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 24px;margin:clamp(4px,1vh,12px) 0 0;padding:clamp(12px,2.2vh,20px) 0 0;border-top:1px solid rgba(74,59,50,.22);list-style:none;font-size:clamp(14.5px,1.9vh,17px)}
+.hero-points li{display:flex;align-items:center;gap:9px}
+.hero-points li::before{content:"";flex:0 0 24px;height:24px;border-radius:50%;background:var(--wit) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C98B8B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat}
+@media (min-width:901px){
+  .hero-text{gap:clamp(12px,2vh,20px)}
+  .hero .row{margin-top:clamp(6px,1.4vh,16px)}
+}
+@media (min-width:1200px) and (min-height:740px){
+  .hero-text{flex:1 1 0;min-width:0}
+  .hero-visual{width:min(50%,700px,calc(100svh - 110px))}
+  .hero h1{font-size:clamp(40px,min(5.6vw,9.4vh),92px)}
+  .hero-sub{font-size:clamp(18px,2.7vh,23px)}
+  .hero-hook{font-size:clamp(20px,3.1vh,27px)}
+  .hero .row .btn{min-height:60px;font-size:18px;padding:0 32px}
+}
+@media (max-width:600px){
+  .hero-points{gap:8px 16px;font-size:14.5px}
+}
+@media (min-width:1200px) and (min-height:740px){
+  .hero h1{font-size:clamp(40px,min(5.1vw,9vh),86px)}
+}
+@media (min-width:1600px) and (min-height:740px){ .hero.wrap{max-width:1480px} }
