@@ -4,7 +4,7 @@
    Meer hoef je in dit bestand niet te veranderen.
    ========================================================= */
 var LINKS = {
-  betaal: '',        // betaallink van het complete e-book, bv. 'https://...'
+  betaal: 'https://checkout.mailerlite.com/checkout/39743',        // betaallink van het complete e-book, bv. 'https://...'
   whatsapp: '0611066066',      // je mobiele nummer, bv. '0612345678'
   calendly: ''       // optioneel: je Calendly-link. Ingevuld? Dan gaat iemand na het aanmelden meteen door naar je agenda.
 };
